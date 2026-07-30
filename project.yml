@@ -1,0 +1,106 @@
+name: Nulis
+options:
+  bundleIdPrefix: com.nulis
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: false
+
+packages:
+  SwiftDown:
+    url: https://github.com/qeude/SwiftDown
+    from: "0.3.0"
+
+targets:
+  Nulis:
+    type: application
+    platform: macOS
+    sources:
+      - path: Nulis
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulis.app
+        INFOPLIST_FILE: Nulis/App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Nulis/App/Nulis.entitlements
+        SUPPORTS_MACCATALYST: false
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        GENERATE_INFOPLIST_FILE: false
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - package: SwiftDown
+    entitlements:
+      path: Nulis/App/Nulis.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.nulis.app
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)com.nulis.app
+
+  Nulis_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Nulis
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulis.app
+        INFOPLIST_FILE: Nulis/App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: Nulis/App/Nulis.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        GENERATE_INFOPLIST_FILE: false
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - package: SwiftDown
+
+  NulisTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: NulisTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulis.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Nulis
+
+  NulisUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: NulisUITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulis.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Nulis

@@ -1,0 +1,24 @@
+{
+  "originHash" : "90576450249a727fc2dc65b04cf2228bcadf1b43df982cf2dd220f892a91a41c",
+  "pins" : [
+    {
+      "identity" : "down",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/johnxnguyen/Down.git",
+      "state" : {
+        "revision" : "f34b166be1f1db4aa8f573067e901d72f2a6be57",
+        "version" : "0.11.0"
+      }
+    },
+    {
+      "identity" : "swiftdown",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/qeude/SwiftDown",
+      "state" : {
+        "revision" : "3a988bfa50ffbc55ee312749c326f8791d7f87ad",
+        "version" : "0.4.1"
+      }
+    }
+  ],
+  "version" : 3
+}
